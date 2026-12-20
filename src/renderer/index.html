@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>WebM Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="titlebar">WebM Converter</header>
+
+  <main>
+    <section>
+      <h2><span class="step">1</span> Pick what to make</h2>
+      <div id="formats" class="formats" role="radiogroup" aria-label="Output format"></div>
+    </section>
+
+    <section>
+      <h2><span class="step">2</span> Add your videos</h2>
+      <button id="drop" class="drop" type="button">
+        <span class="drop-icon" aria-hidden="true">🎬</span>
+        <span class="drop-big">Drop videos here</span>
+        <span class="drop-small">or click to choose from your Mac</span>
+      </button>
+    </section>
+
+    <section id="jobs-section" hidden>
+      <h2><span class="step">3</span> Your new files</h2>
+      <p class="note">They're saved in the same folder as the original video.</p>
+      <ul id="jobs" class="jobs"></ul>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

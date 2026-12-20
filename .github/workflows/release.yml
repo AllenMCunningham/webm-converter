@@ -1,0 +1,45 @@
+name: Build apps
+
+# Every push to main: run the conversion tests on Mac and Windows and build the
+# installers (downloadable from the run's page).
+# Push a tag like v1.0.1 to also attach the installers to a GitHub Release.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest      # one universal DMG: Apple Silicon + Intel
+            build: npx electron-builder --mac --publish never
+            files: dist/*.dmg
+          - os: windows-latest
+            build: npx electron-builder --win --publish never
+            files: dist/*.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci            # also downloads ffmpeg for this OS
+      - run: npm test          # real conversions with the bundled ffmpeg
+      - run: ${{ matrix.build }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          path: ${{ matrix.files }}
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.files }}

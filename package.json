@@ -1,0 +1,89 @@
+{
+  "name": "webm-converter",
+  "productName": "WebM Converter",
+  "version": "1.0.0",
+  "description": "Simple, kid-friendly app to convert WebM videos to MP4, MOV, GIF or MP3 (Mac and Windows).",
+  "main": "src/main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/convert.test.js",
+    "postinstall": "node scripts/fetch-ffmpeg.js",
+    "dist": "electron-builder --mac --publish never",
+    "dist:win": "node scripts/fetch-ffmpeg.js win && electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.webmconverter.app",
+    "productName": "WebM Converter",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "WebM-Converter-${version}-Mac.${ext}",
+      "extraResources": [
+        {
+          "from": "vendor/ffmpeg/mac",
+          "to": "ffmpeg"
+        }
+      ],
+      "x64ArchFiles": "Contents/Resources/ffmpeg/ffmpeg"
+    },
+    "dmg": {
+      "title": "WebM Converter"
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "webm"
+        ],
+        "name": "WebM Video",
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WebM-Converter-${version}-Windows-Setup.${ext}",
+      "extraResources": [
+        {
+          "from": "vendor/ffmpeg/win",
+          "to": "ffmpeg"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WebM Converter"
+    }
+  }
+}
